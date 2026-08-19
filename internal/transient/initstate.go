@@ -42,7 +42,9 @@ func updateState(idx *netlist.Indexed, st *mna.State, x []float64, sys *mna.Syst
 
 func branchCurrentOf(sys *mna.System, x []float64, name string) float64 {
 	for _, vref := range sys.VRefs {
-		return x[vref.Row]
+		if vref.Name == name {
+			return x[vref.Row]
+		}
 	}
 	return 0
 }

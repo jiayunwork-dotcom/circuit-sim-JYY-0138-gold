@@ -11,5 +11,5 @@ func CapacitorCompanion(c, dt, vPrev float64) Companion {
 }
 
 func InductorCompanion(l, dt, iPrev float64) Companion {
-	return Companion{G: dt / l, I: 0}
+	return Companion{G: dt / l, I: iPrev}
 }
